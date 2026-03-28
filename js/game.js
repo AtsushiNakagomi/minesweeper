@@ -173,6 +173,21 @@ function raise_flag(event) {
 }
 
 function create_game() {
+    // セルサイズを画面幅に応じて動的計算
+    var availableWidth = window.innerWidth * 0.95;
+    var availableHeight = (window.innerHeight - 60) * 0.95;
+    var cellW = Math.floor(availableWidth / WIDTH);
+    var cellH = Math.floor(availableHeight / HEIGHT);
+    var cellSize = Math.max(16, Math.min(cellW, cellH, 40));
+
+    // CSSに反映
+    var style = document.getElementById("dynamic-cell-style");
+    if (!style) {
+        style = document.createElement("style");
+        style.id = "dynamic-cell-style";
+        document.head.appendChild(style);
+    }
+    style.textContent = `.cell { width: ${cellSize}px; height: ${cellSize}px; line-height: ${cellSize}px; font-size: ${Math.max(10, cellSize - 8)}px; }`;
     open_num = 0;
     cells = [];
 
