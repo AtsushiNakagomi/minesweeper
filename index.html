@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>MineSweeper</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div id="menubar">
+        <div id="menu-button" onclick="toggleMenu()">Menu</div>
+        <div id="menu-dropdown">
+            <div class="menu-item" onclick="changeSettings(); toggleMenu();">Settings</div>
+            <div class="menu-item" onclick="endGame(); toggleMenu();">end</div>
+        </div>
+    </div>
+    <div id="grid"></div>
+
+    <div id="settings-overlay" style="display:none;">
+        <div id="settings-popup">
+            <div id="settings-title">設定</div>
+            <div class="settings-label">--> ボードサイズ &lt;--</div>
+            <div class="settings-row">
+                <input type="number" id="sp1" min="3" max="30" value="10" class="spinbox">
+                <span> x </span>
+                <input type="number" id="sp2" min="3" max="30" value="10" class="spinbox">
+            </div>
+            <div class="settings-label">--> 地雷の数 &lt;--</div>
+            <div class="settings-row">
+                <input type="number" id="sp3" min="5" max="90" value="15" class="spinbox spinbox-wide">
+            </div>
+            <button id="settings-ok" onclick="readSetting()">OK</button>
+        </div>
+    </div>
+
+    <script src="js/game.js"></script>
+</body>
+</html>
